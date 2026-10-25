@@ -1,0 +1,16 @@
+npm notice run peque-frontend@0.0.0 start
+npm notice run ng serve --host 127.0.0.1
+▲ [WARNING] NG8113: RouterLink is not used within the template of VerificacionError [plugin angular-compiler]
+
+    src/app/pages/verificacion-error/verificacion-error.ts:10:28:
+      10 │     imports: [CommonModule, RouterLink]
+         ╵                             ~~~~~~~~~~
+
+
+▲ [WARNING] NG8113: RouterLink is not used within the template of VerificacionExitosa [plugin angular-compiler]
+
+    src/app/pages/verificacion-exitosa/verificacion-exitosa.ts:10:28:
+      10 │     imports: [CommonModule, RouterLink]
+         ╵                             ~~~~~~~~~~
+
+

@@ -1,0 +1,34 @@
+{
+  "Total" : {
+    "transaction" : "Total",
+    "sampleCount" : 26848,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 4.02201281287246,
+    "medianResTime" : 4.0,
+    "minResTime" : 2.0,
+    "maxResTime" : 26.0,
+    "pct1ResTime" : 5.0,
+    "pct2ResTime" : 5.0,
+    "pct3ResTime" : 6.0,
+    "throughput" : 449.41412788751256,
+    "receivedKBytesPerSec" : 2432.1836029042515,
+    "sentKBytesPerSec" : 170.72470287914294
+  },
+  "GET catálogo de productos" : {
+    "transaction" : "GET catálogo de productos",
+    "sampleCount" : 26848,
+    "errorCount" : 0,
+    "errorPct" : 0.0,
+    "meanResTime" : 4.02201281287246,
+    "medianResTime" : 4.0,
+    "minResTime" : 2.0,
+    "maxResTime" : 26.0,
+    "pct1ResTime" : 5.0,
+    "pct2ResTime" : 5.0,
+    "pct3ResTime" : 6.0,
+    "throughput" : 449.41412788751256,
+    "receivedKBytesPerSec" : 2432.1836029042515,
+    "sentKBytesPerSec" : 170.72470287914294
+  }
+}
