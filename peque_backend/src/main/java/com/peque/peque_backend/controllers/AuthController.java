@@ -37,13 +37,13 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<LoginResponseDTO> login(@RequestBody LoginRequestDTO request) {
+    public ResponseEntity<LoginResponseDTO> login(@Valid @RequestBody LoginRequestDTO request) {
         LoginResponseDTO response = authService.login(request);
         return ResponseEntity.ok(response);
     }
 
     @PostMapping("/mfa")
-    public ResponseEntity<LoginResponseDTO> verificarMfa(@RequestBody MfaRequestDTO request) {
+    public ResponseEntity<LoginResponseDTO> verificarMfa(@Valid @RequestBody MfaRequestDTO request) {
         LoginResponseDTO response = authService.verificarMfa(request.getCorreo(), request.getCodigo());
         if (response.getMensaje().equals("Login exitoso")) {
             return ResponseEntity.ok(response);

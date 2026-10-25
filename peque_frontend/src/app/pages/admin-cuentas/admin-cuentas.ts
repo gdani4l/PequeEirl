@@ -6,6 +6,7 @@ import { AlertService } from '../../services/alert.service';
 import { ApiPeruService } from '../../services/api-peru.service';
 import { appConfig } from '../../config/appConfig';
 import { ubigeoINEI, ubigeo } from 'peru-utils';
+import { correoValido, normalizarCorreo, textoLimpio } from '../../utils/validation';
 
 interface UbigeoItem {
     code: string;
@@ -90,6 +91,10 @@ export class AdminCuentas implements OnInit {
     }
 
     onDepartamentoChange(): void {
+        const departamento = this.departamentos.find(item => item.code === this.usuario.departamentoCode);
+        this.usuario.departamento = departamento?.name || '';
+        this.usuario.provincia = '';
+        this.usuario.distrito = '';
         this.usuario.provinciaCode = '';
         this.usuario.distritoCode = '';
         this.provincias = [];
@@ -103,6 +108,9 @@ export class AdminCuentas implements OnInit {
     }
 
     onProvinciaChange(): void {
+        const provincia = this.provincias.find(item => item.code === this.usuario.provinciaCode);
+        this.usuario.provincia = provincia?.name || '';
+        this.usuario.distrito = '';
         this.usuario.distritoCode = '';
         this.distritos = [];
 
@@ -111,6 +119,11 @@ export class AdminCuentas implements OnInit {
             this.distritos = Array.isArray(result) ? result.filter((item): item is UbigeoItem => item !== undefined && item !== null) : [];
         }
         this.cdr.detectChanges();
+    }
+
+    onDistritoChange(): void {
+        const distrito = this.distritos.find(item => item.code === this.usuario.distritoCode);
+        this.usuario.distrito = distrito?.name || '';
     }
 
     restringirUbigeo(): void {
@@ -174,7 +187,7 @@ export class AdminCuentas implements OnInit {
     }
 
     seleccionarUbicacionPorNombres(depName: string, provName: string, distName: string): void {
-        const dep = this.departamentos.find(d => d.name === depName);
+        const dep = this.departamentos.find(d => this.normalizarUbicacion(d.name) === this.normalizarUbicacion(depName));
         if (!dep) {
             return;
         }
@@ -182,7 +195,7 @@ export class AdminCuentas implements OnInit {
 
         const provinciasResult = ubigeoINEI.getProvince(dep.code);
         this.provincias = Array.isArray(provinciasResult) ? provinciasResult.filter((item): item is UbigeoItem => item !== undefined && item !== null) : [];
-        const prov = this.provincias.find(p => p.name === provName);
+        const prov = this.provincias.find(p => this.normalizarUbicacion(p.name) === this.normalizarUbicacion(provName));
         if (!prov) {
             return;
         }
@@ -190,10 +203,20 @@ export class AdminCuentas implements OnInit {
 
         const distritosResult = ubigeoINEI.getDistrict(prov.code);
         this.distritos = Array.isArray(distritosResult) ? distritosResult.filter((item): item is UbigeoItem => item !== undefined && item !== null) : [];
-        const dist = this.distritos.find(d => d.name === distName);
+        const dist = this.distritos.find(d => this.normalizarUbicacion(d.name) === this.normalizarUbicacion(distName));
         if (dist) {
             this.usuario.distritoCode = dist.code;
+            this.aplicarNombresUbicacion();
         }
+    }
+
+    private normalizarUbicacion(valor: string): string {
+        return (valor || '')
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '')
+            .trim()
+            .replace(/\s+/g, ' ')
+            .toUpperCase();
     }
 
     aplicarNombresUbicacion(): void {
@@ -313,21 +336,28 @@ export class AdminCuentas implements OnInit {
             calle: '',
             referencia: '',
             numero_documento: '',
-            id_tipo_documento: 3
+            id_tipo_documento: 3,
+            departamentoCode: '',
+            provinciaCode: '',
+            distritoCode: '',
+            codigo_ubigeo: ''
         };
         this.cdr.detectChanges();
     }
 
     actualizarUsuario(): void {
+        this.aplicarNombresUbicacion();
         if (!this.validarCampos()) {
             return;
         }
 
-        this.aplicarNombresUbicacion();
-        if (!this.usuario.departamento || !this.usuario.provincia || !this.usuario.distrito) {
-            this.alertService.warning('Seleccione departamento, provincia y distrito');
-            return;
-        }
+        this.usuario.nombre = textoLimpio(this.usuario.nombre);
+        this.usuario.segundo_nombre = textoLimpio(this.usuario.segundo_nombre);
+        this.usuario.apellido_pat = textoLimpio(this.usuario.apellido_pat);
+        this.usuario.apellido_mat = textoLimpio(this.usuario.apellido_mat);
+        this.usuario.correo = normalizarCorreo(this.usuario.correo);
+        this.usuario.calle = textoLimpio(this.usuario.calle);
+        this.usuario.referencia = textoLimpio(this.usuario.referencia);
 
         this.cargando = true;
         this.cdr.detectChanges();
@@ -383,8 +413,16 @@ export class AdminCuentas implements OnInit {
             this.alertService.warning('Ingrese el apellido materno');
             return false;
         }
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        if (!this.usuario.correo || !emailRegex.test(this.usuario.correo)) {
+        if ([this.usuario.nombre, this.usuario.segundo_nombre, this.usuario.apellido_pat, this.usuario.apellido_mat]
+            .some(value => (value || '').trim().length > 50)) {
+            this.alertService.warning('Los nombres y apellidos no pueden exceder 50 caracteres');
+            return false;
+        }
+        if (!/^[0-9]{8}$/.test(this.usuario.numero_documento || '')) {
+            this.alertService.warning('Ingrese un DNI válido de 8 dígitos');
+            return false;
+        }
+        if (!correoValido(this.usuario.correo)) {
             this.alertService.warning('Ingrese un correo válido');
             return false;
         }
@@ -396,20 +434,28 @@ export class AdminCuentas implements OnInit {
             this.alertService.warning('Ingrese un número de teléfono válido');
             return false;
         }
-        if (!this.usuario.departamento || this.usuario.departamento.trim() === '') {
-            this.alertService.warning('Ingrese el departamento');
+        if (!this.usuario.departamentoCode) {
+            this.alertService.warning('Seleccione un departamento');
             return false;
         }
-        if (!this.usuario.provincia || this.usuario.provincia.trim() === '') {
-            this.alertService.warning('Ingrese la provincia');
+        if (!this.usuario.provinciaCode) {
+            this.alertService.warning('Seleccione una provincia');
             return false;
         }
-        if (!this.usuario.distrito || this.usuario.distrito.trim() === '') {
-            this.alertService.warning('Ingrese el distrito');
+        if (!this.usuario.distritoCode) {
+            this.alertService.warning('Seleccione un distrito');
             return false;
         }
         if (!this.usuario.calle || this.usuario.calle.trim() === '') {
             this.alertService.warning('Ingrese la dirección');
+            return false;
+        }
+        if (this.usuario.calle.trim().length > 100) {
+            this.alertService.warning('La dirección no puede exceder 100 caracteres');
+            return false;
+        }
+        if ((this.usuario.referencia || '').trim().length > 150) {
+            this.alertService.warning('La referencia no puede exceder 150 caracteres');
             return false;
         }
         return true;

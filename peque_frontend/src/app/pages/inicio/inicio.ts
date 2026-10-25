@@ -8,6 +8,7 @@ import { Ventas } from '../ventas/ventas';
 import { Dashboards } from '../dashboards/dashboards';
 import { Movimientos } from '../movimientos/movimientos';
 import { MisVentas } from '../mis-ventas/mis-ventas';
+import { ThemeService } from '../../services/theme.service';
 
 @Component({
     selector: 'app-inicio',
@@ -23,11 +24,15 @@ export class Inicio implements OnInit {
     rol: string = '';
     nombreCompleto: string = '';
     moduloSeleccionado: string = 'ventas';
+    temaOscuro = false;
 
     constructor(
         private authService: AuthService, 
-        private router: Router
-    ) {}
+        private router: Router,
+        private themeService: ThemeService
+    ) {
+        this.temaOscuro = this.themeService.theme === 'dark';
+    }
 
     ngOnInit(): void {
         this.usuario = this.authService.obtenerSesion();
@@ -41,6 +46,10 @@ export class Inicio implements OnInit {
 
     seleccionarModulo(modulo: string): void {
         this.moduloSeleccionado = modulo;
+    }
+
+    alternarTema(): void {
+        this.temaOscuro = this.themeService.toggle() === 'dark';
     }
 
     abrirModalCerrarSesion(): void {

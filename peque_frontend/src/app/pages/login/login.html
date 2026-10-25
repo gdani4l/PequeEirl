@@ -22,7 +22,8 @@
                 <div class="form-group">
                     <label class="form-label">Correo Electrónico</label>
                     <div class="input-wrapper">
-                        <input type="email" [(ngModel)]="correo" placeholder="Correo Electrónico">
+                        <input type="email" [(ngModel)]="correo" maxlength="50" autocomplete="email"
+                            placeholder="nombre@dominio.com" required>
                         <span class="icon"><i class="bi bi-envelope"></i></span>
                     </div>
                 </div>

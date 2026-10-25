@@ -27,7 +27,7 @@ public class RegistroRequestDTO {
     private String telefono;
 
     @NotBlank(message = "El correo es obligatorio")
-    @Email(message = "El correo no tiene un formato válido")
+    @Email(regexp = "^[A-Za-z0-9](?:[A-Za-z0-9._%+-]{0,62}[A-Za-z0-9])?@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$", message = "El correo no tiene un formato válido")
     @Size(max = 50, message = "El correo no puede exceder 50 caracteres")
     private String correo;
 
@@ -44,17 +44,22 @@ public class RegistroRequestDTO {
     private String numeroDocumento;
 
     @NotBlank(message = "El departamento es obligatorio")
+    @Size(max = 50, message = "El departamento no puede exceder 50 caracteres")
     private String departamento;
 
     @NotBlank(message = "La provincia es obligatoria")
+    @Size(max = 50, message = "La provincia no puede exceder 50 caracteres")
     private String provincia;
 
     @NotBlank(message = "El distrito es obligatorio")
+    @Size(max = 50, message = "El distrito no puede exceder 50 caracteres")
     private String distrito;
 
     @NotBlank(message = "La calle es obligatoria")
+    @Size(max = 100, message = "La calle no puede exceder 100 caracteres")
     private String calle;
 
+    @Size(max = 150, message = "La referencia no puede exceder 150 caracteres")
     private String referencia;
 
     public String getNombre() {
@@ -169,6 +174,7 @@ public class RegistroRequestDTO {
         this.referencia = referencia;
     }
 
+    @Pattern(regexp = "^$|^[0-9]{6}$", message = "El ubigeo debe tener 6 dígitos")
     private String codigo_postal;
 
     public String getCodigo_postal() {

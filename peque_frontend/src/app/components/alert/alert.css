@@ -86,6 +86,17 @@
     color: #ef4444;
 }
 
+:host-context([data-theme='dark']) .alert-container {
+    background: #131f33;
+    border-top: 1px solid #2a3b57;
+    border-right: 1px solid #2a3b57;
+    border-bottom: 1px solid #2a3b57;
+}
+
+:host-context([data-theme='dark']) .alert-message {
+    color: #eef4ff;
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;

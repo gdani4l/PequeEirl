@@ -97,9 +97,7 @@ public class ReporteService {
         }
 
         for (Venta v : ventas) {
-            String nombreDia = v.getFecha_venta().getDayOfWeek().getDisplayName(java.time.format.TextStyle.SHORT,
-                    new Locale("es"));
-            nombreDia = nombreDia.substring(0, 1).toUpperCase() + nombreDia.substring(1);
+            String nombreDia = dias[v.getFecha_venta().getDayOfWeek().getValue() - 1];
 
             Integer count = ventasPorDia.get(nombreDia);
             if (count == null) {

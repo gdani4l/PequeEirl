@@ -1,4 +1,4 @@
-import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Component, OnInit, ChangeDetectorRef, HostListener } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Chart, registerables } from 'chart.js';
@@ -75,6 +75,11 @@ export class Dashboards implements OnInit {
     this.seccionActiva = id;
     this.cdr.detectChanges();
     this.cargarSeccion(id);
+  }
+
+  @HostListener('window:peque-theme-change')
+  onThemeChange(): void {
+    this.aplicarTemaGraficos();
   }
 
   cargarSeccion(id: string): void {
@@ -205,7 +210,33 @@ export class Dashboards implements OnInit {
         this.charts[canvasId].destroy();
       }
       this.charts[canvasId] = new Chart(canvas, config);
+      this.aplicarTemaGrafico(this.charts[canvasId]);
     }, 0);
+  }
+
+  private aplicarTemaGraficos(): void {
+    Object.values(this.charts).forEach(chart => this.aplicarTemaGrafico(chart));
+  }
+
+  private aplicarTemaGrafico(chart: Chart): void {
+    const oscuro = document.documentElement.dataset['theme'] === 'dark';
+    const texto = oscuro ? '#cbd5e1' : '#64748b';
+    const cuadricula = oscuro ? 'rgba(148, 163, 184, 0.16)' : 'rgba(148, 163, 184, 0.2)';
+    const options = chart.options as any;
+
+    options.color = texto;
+    if (options.plugins?.legend) {
+      options.plugins.legend.labels = {
+        ...(options.plugins.legend.labels || {}),
+        color: texto
+      };
+    }
+    Object.values(options.scales || {}).forEach((scale: any) => {
+      scale.ticks = { ...(scale.ticks || {}), color: texto };
+      scale.grid = { ...(scale.grid || {}), color: cuadricula };
+      if (scale.title) scale.title.color = texto;
+    });
+    chart.update('none');
   }
 
   dibujarVentas(data: any[]): void {

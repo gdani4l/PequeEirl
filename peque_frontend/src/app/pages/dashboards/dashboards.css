@@ -414,7 +414,99 @@
   line-height: 1.5;
 }
 
+:host-context([data-theme='dark']) .dash-container {
+  background: #0d1728;
+  color: #e5edf8;
+}
+
+:host-context([data-theme='dark']) .dash-header h2,
+:host-context([data-theme='dark']) .kpi-valor,
+:host-context([data-theme='dark']) .chart-header h5,
+:host-context([data-theme='dark']) .ranking-nombre,
+:host-context([data-theme='dark']) .asesor-titulo {
+  color: #f1f5f9;
+}
+
+:host-context([data-theme='dark']) .kpi-label,
+:host-context([data-theme='dark']) .kpi-valor small,
+:host-context([data-theme='dark']) .chart-sub,
+:host-context([data-theme='dark']) .ranking-dato,
+:host-context([data-theme='dark']) .asesor-detalle,
+:host-context([data-theme='dark']) .asesor-loading {
+  color: #aebdd1;
+}
+
+:host-context([data-theme='dark']) .kpi-card,
+:host-context([data-theme='dark']) .chart-card,
+:host-context([data-theme='dark']) .asesor-item {
+  background: #131f33;
+  border-color: #2a3b57;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+:host-context([data-theme='dark']) .seccion-tabs {
+  background: transparent;
+}
+
+:host-context([data-theme='dark']) .tab-btn {
+  background: #17243a;
+  border-color: #34445f;
+  color: #c4d0e1;
+}
+
+:host-context([data-theme='dark']) .tab-btn:hover {
+  border-color: #818cf8;
+  color: #c7d2fe;
+}
+
+:host-context([data-theme='dark']) .tab-btn.active {
+  background: #4f46e5;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+:host-context([data-theme='dark']) .chart-filtros select {
+  background: #0b1425;
+  border-color: #40506a;
+  color: #eef4ff;
+}
+
+:host-context([data-theme='dark']) .ranking-item:hover {
+  background: #192740;
+}
+
+:host-context([data-theme='dark']) .ranking-pos {
+  background: #26354d;
+  color: #cbd5e1;
+}
+
+:host-context([data-theme='dark']) .asesor-resumen {
+  background: #20234a;
+  color: #e0e7ff;
+}
+
+:host-context([data-theme='dark']) .asesor-vacio {
+  color: #94a3b8;
+}
+
+:host-context([data-theme='dark']) .dash-cargando {
+  background: rgba(13, 23, 40, 0.75);
+}
+
 @media (max-width: 900px) {
+  :host {
+    height: auto;
+  }
+
+  .dash-container {
+    overflow: visible;
+  }
+
+  .dash-body {
+    max-height: none;
+    overflow: visible;
+  }
+
   .chart-doble {
     grid-template-columns: 1fr;
   }
@@ -425,5 +517,70 @@
 
   .chart-wrapper {
     height: 260px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .dash-container {
+    padding: 0.85rem;
+    gap: 0.75rem;
+  }
+
+  .dash-header h2 {
+    font-size: 1.05rem;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+    gap: 0.55rem;
+  }
+
+  .kpi-card {
+    padding: 0.7rem;
+  }
+
+  .seccion-tabs {
+    flex-wrap: nowrap;
+    width: 100%;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+    scrollbar-width: thin;
+  }
+
+  .tab-btn {
+    flex: 0 0 auto;
+  }
+
+  .chart-card {
+    padding: 0.8rem;
+  }
+
+  .chart-header,
+  .chart-filtros {
+    width: 100%;
+  }
+
+  .chart-filtros {
+    flex-wrap: wrap;
+  }
+
+  .chart-filtros select {
+    flex: 1 1 7rem;
+    min-width: 0;
+  }
+
+  .chart-wrapper,
+  .chart-dona {
+    height: 235px;
+    min-width: 0;
+  }
+
+  .ranking-item {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+  }
+
+  .ranking-monto {
+    grid-column: 2 / -1;
   }
 }

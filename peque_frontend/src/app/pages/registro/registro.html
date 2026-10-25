@@ -33,7 +33,7 @@
                         <label class="form-label">Número Documento *</label>
                         <div class="input-wrapper">
                             <input type="text" [(ngModel)]="usuario.numeroDocumento" (input)="restringirDni()"
-                                inputmode="numeric" maxlength="8" placeholder="Número Documento">
+                                inputmode="numeric" maxlength="8" pattern="[0-9]{8}" placeholder="Número Documento" required>
                             <button class="btn-buscar" (click)="buscarDocumento()" [disabled]="buscando">
                                 <i class="bi bi-search"></i>
                             </button>
@@ -70,14 +70,15 @@
                         <label class="form-label">Teléfono *</label>
                         <div class="input-wrapper">
                             <input type="tel" [(ngModel)]="usuario.telefono" (input)="restringirTelefono()"
-                                inputmode="numeric" maxlength="9" placeholder="Teléfono">
+                                inputmode="numeric" maxlength="9" pattern="9[0-9]{8}" placeholder="Teléfono" required>
                             <span class="icon"><i class="bi bi-phone"></i></span>
                         </div>
                     </div>
                     <div class="col-custom">
                         <label class="form-label">Correo Electrónico *</label>
                         <div class="input-wrapper">
-                            <input type="email" [(ngModel)]="usuario.correo" placeholder="Correo Electrónico">
+                            <input type="email" [(ngModel)]="usuario.correo" maxlength="50"
+                                autocomplete="email" placeholder="nombre@dominio.com" required>
                             <span class="icon"><i class="bi bi-envelope"></i></span>
                         </div>
                     </div>
@@ -87,7 +88,8 @@
                     <div class="col-custom">
                         <label class="form-label">Contraseña *</label>
                         <div class="input-wrapper">
-                            <input id="password" type="password" [(ngModel)]="usuario.password" placeholder="********">
+                            <input id="password" type="password" [(ngModel)]="usuario.password" minlength="8"
+                                maxlength="64" autocomplete="new-password" placeholder="********" required>
                             <span class="icon" (click)="togglePassword('password')">
                                 <i class="bi bi-eye-slash-fill"></i>
                             </span>
@@ -97,7 +99,7 @@
                         <label class="form-label">Confirmar Contraseña *</label>
                         <div class="input-wrapper">
                             <input id="confirmPassword" type="password" [(ngModel)]="confirmPassword"
-                                placeholder="********">
+                                maxlength="64" autocomplete="new-password" placeholder="********" required>
                             <span class="icon" (click)="togglePassword('confirmPassword')">
                                 <i class="bi bi-eye-slash-fill"></i>
                             </span>
@@ -109,7 +111,8 @@
                     <div class="col-custom">
                         <label class="form-label">Ubigeo</label>
                         <div class="input-wrapper">
-                            <input type="text" [(ngModel)]="usuario.codigo_postal" placeholder="Ubigeo">
+                            <input type="text" [(ngModel)]="usuario.codigo_postal" (input)="restringirUbigeo()"
+                                inputmode="numeric" maxlength="6" pattern="[0-9]{6}" placeholder="Ubigeo">
                             <button class="btn-buscar" (click)="buscarPorUbigeoManual()" title="Buscar ubicación">
                                 <i class="bi bi-search"></i>
                             </button>
@@ -148,13 +151,13 @@
                     <div class="col-custom">
                         <label class="form-label">Calle *</label>
                         <div class="input-wrapper">
-                            <input type="text" [(ngModel)]="usuario.calle" placeholder="Calle">
+                            <input type="text" [(ngModel)]="usuario.calle" maxlength="100" placeholder="Calle" required>
                         </div>
                     </div>
                     <div class="col-custom">
                         <label class="form-label">Referencia</label>
                         <div class="input-wrapper">
-                            <input type="text" [(ngModel)]="usuario.referencia" placeholder="Referencia">
+                            <input type="text" [(ngModel)]="usuario.referencia" maxlength="150" placeholder="Referencia">
                         </div>
                     </div>
                 </div>

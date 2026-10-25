@@ -3,6 +3,18 @@ html, body {
     height: 100%;
     margin: 0;
     overflow: hidden;
+    max-width: 100%;
+}
+
+body {
+    min-width: 0;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
 }
 
 app-root {
@@ -10,4 +22,153 @@ app-root {
     flex-direction: column;
     height: 100vh;
     overflow: hidden;
+}
+
+html {
+    color-scheme: light;
+    background: #f8fafc;
+}
+
+html[data-theme='dark'] {
+    color-scheme: dark;
+    background: #090f1d;
+}
+
+html[data-theme='dark'] body,
+html[data-theme='dark'] app-root,
+html[data-theme='dark'] app-inicio {
+    background: #090f1d !important;
+    color: #e5edf8 !important;
+}
+
+html[data-theme='dark'] .workspace-card {
+    background: #0f172a !important;
+    border-color: #26344d !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35) !important;
+}
+
+html[data-theme='dark'] .admin-card,
+html[data-theme='dark'] .chart-card,
+html[data-theme='dark'] .kpi-card,
+html[data-theme='dark'] .ventas-card,
+html[data-theme='dark'] .productos-card,
+html[data-theme='dark'] .pago-card,
+html[data-theme='dark'] .modal-content,
+html[data-theme='dark'] .card,
+html[data-theme='dark'] .placeholder-text {
+    background: #111c30 !important;
+    border-color: #2a3953 !important;
+    color: #e5edf8 !important;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.24) !important;
+}
+
+html[data-theme='dark'] h1,
+html[data-theme='dark'] h2,
+html[data-theme='dark'] h3,
+html[data-theme='dark'] h4,
+html[data-theme='dark'] h5,
+html[data-theme='dark'] h6,
+html[data-theme='dark'] label,
+html[data-theme='dark'] .form-label,
+html[data-theme='dark'] .form-check-label,
+html[data-theme='dark'] td {
+    color: #e5edf8 !important;
+}
+
+html[data-theme='dark'] p,
+html[data-theme='dark'] small,
+html[data-theme='dark'] .text-muted,
+html[data-theme='dark'] .chart-sub,
+html[data-theme='dark'] .admin-header p {
+    color: #a7b5c9 !important;
+}
+
+html[data-theme='dark'] input,
+html[data-theme='dark'] select,
+html[data-theme='dark'] textarea,
+html[data-theme='dark'] .form-control,
+html[data-theme='dark'] .form-select {
+    background-color: #0b1425 !important;
+    border-color: #3a4963 !important;
+    color: #eef4ff !important;
+}
+
+html[data-theme='dark'] input::placeholder,
+html[data-theme='dark'] textarea::placeholder {
+    color: #77869d !important;
+}
+
+html[data-theme='dark'] input:disabled,
+html[data-theme='dark'] input[readonly],
+html[data-theme='dark'] select:disabled {
+    background-color: #17233a !important;
+    color: #b8c4d6 !important;
+    opacity: 1;
+}
+
+html[data-theme='dark'] table,
+html[data-theme='dark'] .table {
+    --bs-table-bg: transparent;
+    --bs-table-color: #e5edf8;
+    --bs-table-hover-bg: #17243b;
+    --bs-table-hover-color: #ffffff;
+    color: #e5edf8 !important;
+}
+
+html[data-theme='dark'] th,
+html[data-theme='dark'] .table th {
+    background: #17233a !important;
+    color: #b7c5d8 !important;
+    border-color: #2a3953 !important;
+}
+
+html[data-theme='dark'] td,
+html[data-theme='dark'] .table td,
+html[data-theme='dark'] hr,
+html[data-theme='dark'] .admin-header {
+    border-color: #2a3953 !important;
+}
+
+html[data-theme='dark'] .table tr:hover,
+html[data-theme='dark'] .ranking-item:hover {
+    background: #17243b !important;
+}
+
+html[data-theme='dark'] .seccion-tabs,
+html[data-theme='dark'] .ranking-item,
+html[data-theme='dark'] .asesor-item {
+    background: #111c30 !important;
+    border-color: #2a3953 !important;
+    color: #e5edf8 !important;
+}
+
+html[data-theme='dark'] .tab-btn:not(.active) {
+    color: #b7c5d8 !important;
+}
+
+html[data-theme='dark'] .registro-card,
+html[data-theme='dark'] .login-card {
+    background: #111c30 !important;
+    color: #e5edf8 !important;
+}
+
+html[data-theme='dark'] .registro-body .input-wrapper,
+html[data-theme='dark'] .login-body .input-wrapper {
+    background: #0b1425 !important;
+    border-color: #3a4963 !important;
+}
+
+@media (max-width: 991.98px) {
+    html, body {
+        min-height: 100%;
+        height: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+
+    app-root {
+        min-height: 100dvh;
+        height: auto;
+        overflow: visible;
+    }
 }

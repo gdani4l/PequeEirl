@@ -99,3 +99,27 @@
 .btn-volver:hover {
     background: #1d4ed8;
 }
+
+:host-context([data-theme='dark']) .resultado-container {
+    background: #080f1e;
+}
+
+:host-context([data-theme='dark']) .resultado-card {
+    background: #131f33;
+    color: #e5edf8;
+}
+
+:host-context([data-theme='dark']) .resultado-card h2 {
+    color: #eef4ff;
+}
+
+:host-context([data-theme='dark']) .resultado-detalle {
+    background: #0d1728;
+    border-color: #2a3b57;
+}
+
+:host-context([data-theme='dark']) .detalle-linea,
+:host-context([data-theme='dark']) .detalle-nota,
+:host-context([data-theme='dark']) .resultado-mensaje {
+    color: #aebdd1;
+}

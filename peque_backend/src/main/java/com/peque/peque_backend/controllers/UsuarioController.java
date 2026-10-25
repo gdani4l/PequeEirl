@@ -16,6 +16,8 @@ import com.peque.peque_backend.dtos.UsuarioResponseDTO;
 import com.peque.peque_backend.dtos.UsuarioUpdateDTO;
 import com.peque.peque_backend.services.UsuarioService;
 
+import jakarta.validation.Valid;
+
 @RestController
 @RequestMapping("/api/usuarios")
 public class UsuarioController {
@@ -37,7 +39,7 @@ public class UsuarioController {
 
     @PutMapping("/{id}")
     public ResponseEntity<MensajeResponseDTO> actualizarUsuario(@PathVariable Integer id,
-            @RequestBody UsuarioUpdateDTO updateDTO) {
+            @Valid @RequestBody UsuarioUpdateDTO updateDTO) {
         String resultado = usuarioService.actualizarUsuario(id, updateDTO);
         return ResponseEntity.ok(new MensajeResponseDTO(resultado));
     }

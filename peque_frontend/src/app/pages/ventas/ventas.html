@@ -44,14 +44,14 @@
                                 <tr *ngFor="let p of productosFiltrados"
                                     [class.selected]="productoSeleccionado?.id_producto === p.id_producto"
                                     (click)="seleccionarProducto(p)">
-                                    <td>{{ p.id_producto }}</td>
-                                    <td class="nombre">{{ p.nombre }}</td>
-                                    <td><span class="badge">{{ getCategoriaNombre(p) }}</span></td>
-                                    <td>{{ p.presentacion }}</td>
-                                    <td class="precio">S/ {{ p.precio_unitario | number:'1.2-2' }}</td>
-                                    <td class="stock">{{ p.stock }}</td>
-                                    <td class="vencimiento">{{ p.fecha_vencimiento | date:'dd/MM/yy' }}</td>
-                                    <td>
+                                    <td class="producto-id" data-label="ID">{{ p.id_producto }}</td>
+                                    <td class="nombre" data-label="Producto">{{ p.nombre }}</td>
+                                    <td data-label="Categoría"><span class="badge">{{ getCategoriaNombre(p) }}</span></td>
+                                    <td data-label="Presentación">{{ p.presentacion }}</td>
+                                    <td class="precio" data-label="Precio">S/ {{ p.precio_unitario | number:'1.2-2' }}</td>
+                                    <td class="stock" data-label="Stock">{{ p.stock }}</td>
+                                    <td class="vencimiento" data-label="Vencimiento">{{ p.fecha_vencimiento | date:'dd/MM/yy' }}</td>
+                                    <td class="producto-accion">
                                         <button class="btn-add"
                                             (click)="$event.stopPropagation(); seleccionarProducto(p)">
                                             <i class="bi bi-cart-plus"></i>

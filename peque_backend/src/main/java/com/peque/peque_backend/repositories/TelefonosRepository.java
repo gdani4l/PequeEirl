@@ -14,4 +14,6 @@ public interface TelefonosRepository extends JpaRepository<Telefonos, Integer> {
     
     @Query("SELECT t FROM Telefonos t WHERE t.usuario.id_usuario = :idUsuario")
     Optional<Telefonos> findByUsuarioId(@Param("idUsuario") Integer idUsuario);
+
+    boolean existsByNumero(String numero);
 }

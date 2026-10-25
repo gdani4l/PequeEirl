@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../services/auth.service';
 import { AlertService } from '../../services/alert.service';
+import { correoValido, normalizarCorreo } from '../../utils/validation';
 
 @Component({
     selector: 'app-login',
@@ -62,6 +63,11 @@ export class Login implements OnInit {
             this.alertService.warning('Complete todos los campos');
             return;
         }
+        if (!correoValido(this.correo)) {
+            this.alertService.warning('Ingrese un correo electrónico válido');
+            return;
+        }
+        this.correo = normalizarCorreo(this.correo);
 
         this.loading = true;
         this.error = '';

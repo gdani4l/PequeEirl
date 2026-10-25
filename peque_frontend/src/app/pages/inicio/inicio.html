@@ -1,5 +1,13 @@
-<header class="custom-header d-flex align-items-center justify-content-center">
+<header class="custom-header d-flex align-items-center justify-content-between">
+    <span class="header-spacer" aria-hidden="true"></span>
     <h1>VENTAS</h1>
+    <button type="button" class="btn-theme" (click)="alternarTema()"
+        [attr.aria-label]="temaOscuro ? 'Activar modo claro' : 'Activar modo oscuro'"
+        [attr.aria-pressed]="temaOscuro"
+        [attr.title]="temaOscuro ? 'Modo claro' : 'Modo oscuro'">
+        <i class="bi" [class.bi-sun-fill]="temaOscuro" [class.bi-moon-stars-fill]="!temaOscuro"></i>
+        <span>{{ temaOscuro ? 'Claro' : 'Oscuro' }}</span>
+    </button>
 </header>
 
 <main class="main-content container-fluid">

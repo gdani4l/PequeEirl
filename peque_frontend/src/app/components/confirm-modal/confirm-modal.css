@@ -155,3 +155,22 @@
         font-size: 0.8rem;
     }
 }
+
+:host-context([data-theme='dark']) .confirm-modal-container {
+    background: linear-gradient(135deg, #131f33, #0d1728);
+    border: 1px solid #2a3b57;
+}
+
+:host-context([data-theme='dark']) .confirm-modal-title {
+    color: #eef4ff;
+}
+
+:host-context([data-theme='dark']) .confirm-modal-message {
+    color: #aebdd1;
+}
+
+:host-context([data-theme='dark']) .confirm-modal-btn-cancel {
+    background: #27364e;
+    border-color: #40506a;
+    color: #dce6f3;
+}

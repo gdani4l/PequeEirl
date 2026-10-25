@@ -73,6 +73,7 @@ export class Movimientos implements OnInit {
         if (this.filtro.trim()) {
             const term = this.filtro.toLowerCase();
             resultado = resultado.filter(m =>
+                String(m.idMovimiento).includes(term) ||
                 String(m.idVenta).includes(term) ||
                 (m.usuarioResponsable || '').toLowerCase().includes(term) ||
                 (m.observacion || '').toLowerCase().includes(term) ||

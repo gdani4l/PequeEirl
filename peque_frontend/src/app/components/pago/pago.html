@@ -17,10 +17,10 @@
                     <span>Precio S/</span>
                 </div>
                 <div class="resumen-item" *ngFor="let item of listaVenta">
-                    <span>{{ item.nombre }}</span>
-                    <span>{{ item.presentacion }}</span>
-                    <span>{{ item.cantidad }}</span>
-                    <span>S/ {{ item.precio_unitario | number:'1.2-2' }}</span>
+                    <span data-label="Producto">{{ item.nombre }}</span>
+                    <span data-label="Presentación">{{ item.presentacion }}</span>
+                    <span data-label="Cantidad">{{ item.cantidad }}</span>
+                    <span data-label="Precio">S/ {{ item.precio_unitario | number:'1.2-2' }}</span>
                 </div>
                 <div class="resumen-total" *ngIf="listaVenta.length > 0">
                     <span>Sub-total:</span>
@@ -81,7 +81,8 @@
             <div class="cliente-section">
                 <div class="cliente-row">
                     <label>Correo Electrónico *</label>
-                    <input type="email" [(ngModel)]="clienteEmail" placeholder="Correo Electrónico" required>
+                    <input type="email" [(ngModel)]="clienteEmail" maxlength="50" autocomplete="email"
+                        placeholder="nombre@dominio.com" required>
                     <small class="email-nota">El comprobante se enviará a este correo</small>
                 </div>
             </div>
@@ -94,9 +95,6 @@
                     </button>
                     <button class="pago-btn" [class.active]="metodoPago === 'TARJETA'" (click)="metodoPago = 'TARJETA'">
                         <i class="bi bi-credit-card"></i> Tarjeta
-                    </button>
-                    <button class="pago-btn" [class.active]="metodoPago === 'YAPE'" (click)="metodoPago = 'YAPE'">
-                        <i class="bi bi-qr-code"></i> Yape QR
                     </button>
                 </div>
             </div>

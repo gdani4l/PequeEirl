@@ -5,6 +5,7 @@ import * as QRCode from 'qrcode';
 import { ApiPeruService } from '../../services/api-peru.service';
 import { AlertService } from '../../services/alert.service';
 import { NiubizService } from '../../services/niubiz.service';
+import { correoValido, normalizarCorreo } from '../../utils/validation';
 
 @Component({
     selector: 'app-pago',
@@ -151,8 +152,8 @@ export class Pago implements OnDestroy {
     }
 
     confirmarPago(): void {
-        if (this.tipoComprobante === 'FACTURA' && !this.clienteRUC) {
-            this.alertService.warning('Ingrese el RUC del cliente');
+        if (this.tipoComprobante === 'FACTURA' && !/^[0-9]{11}$/.test(this.clienteRUC)) {
+            this.alertService.warning('Ingrese un RUC válido de 11 dígitos');
             return;
         }
         if (this.tipoComprobante === 'FACTURA' && !this.clienteRazonSocial) {
@@ -170,11 +171,11 @@ export class Pago implements OnDestroy {
                 return;
             }
         }
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        if (!this.clienteEmail || !emailRegex.test(this.clienteEmail)) {
-            this.alertService.warning('Ingrese un correo electrónico');
+        if (!correoValido(this.clienteEmail)) {
+            this.alertService.warning('Ingrese un correo electrónico válido');
             return;
         }
+        this.clienteEmail = normalizarCorreo(this.clienteEmail);
         if (this.metodoPago === 'EFECTIVO' && !this.vueltoCalculado) {
             this.alertService.warning('Calcule el vuelto primero');
             return;

@@ -84,26 +84,40 @@ public class UsuarioService {
         Usuario usuario = usuarioRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
 
+        String correo = updateDTO.getCorreo().trim().toLowerCase();
+        String numeroDocumento = updateDTO.getNumero_documento().trim();
+        String telefonoNumero = updateDTO.getTelefono().trim();
+
+        if (usuarioRepository.existsCorreoDuplicado(correo, id)) {
+            throw new RuntimeException("El correo ya está en uso");
+        }
+        if (usuarioRepository.existsNumeroDocumentoDuplicado(numeroDocumento, id)) {
+            throw new RuntimeException("El número de documento ya está registrado");
+        }
+        if (usuarioRepository.existsTelefonoDuplicado(telefonoNumero, id)) {
+            throw new RuntimeException("El teléfono ya está registrado");
+        }
+
         if (updateDTO.getNombre() != null) {
-            usuario.setNombre(updateDTO.getNombre());
+            usuario.setNombre(limpiar(updateDTO.getNombre()));
         }
         if (updateDTO.getSegundo_nombre() != null) {
-            usuario.setSegundo_nombre(updateDTO.getSegundo_nombre());
+            usuario.setSegundo_nombre(limpiar(updateDTO.getSegundo_nombre()));
         }
         if (updateDTO.getApellido_pat() != null) {
-            usuario.setApellido_pat(updateDTO.getApellido_pat());
+            usuario.setApellido_pat(limpiar(updateDTO.getApellido_pat()));
         }
         if (updateDTO.getApellido_mat() != null) {
-            usuario.setApellido_mat(updateDTO.getApellido_mat());
+            usuario.setApellido_mat(limpiar(updateDTO.getApellido_mat()));
         }
         if (updateDTO.getCorreo() != null) {
-            usuario.setCorreo(updateDTO.getCorreo());
+            usuario.setCorreo(correo);
         }
         if (updateDTO.getActivo() != null) {
             usuario.setActivo(updateDTO.getActivo());
         }
         if (updateDTO.getNumero_documento() != null) {
-            usuario.setNumero_documento(updateDTO.getNumero_documento());
+            usuario.setNumero_documento(numeroDocumento);
         }
         if (updateDTO.getCodigo_postal() != null) {
             usuario.setCodigo_postal(updateDTO.getCodigo_postal());
@@ -124,11 +138,11 @@ public class UsuarioService {
             Optional<Telefonos> telefonoOpt = telefonosRepository.findByUsuarioId(id);
             if (telefonoOpt.isPresent()) {
                 Telefonos telefono = telefonoOpt.get();
-                telefono.setNumero(updateDTO.getTelefono());
+                telefono.setNumero(telefonoNumero);
                 telefonosRepository.save(telefono);
             } else {
                 Telefonos nuevoTelefono = new Telefonos();
-                nuevoTelefono.setNumero(updateDTO.getTelefono());
+                nuevoTelefono.setNumero(telefonoNumero);
                 nuevoTelefono.setUsuario(usuario);
                 telefonosRepository.save(nuevoTelefono);
             }
@@ -138,19 +152,19 @@ public class UsuarioService {
         if (direccionOpt.isPresent()) {
             Direcciones direccion = direccionOpt.get();
             if (updateDTO.getDepartamento() != null) {
-                direccion.setDepartamento(updateDTO.getDepartamento());
+                direccion.setDepartamento(limpiar(updateDTO.getDepartamento()));
             }
             if (updateDTO.getProvincia() != null) {
-                direccion.setProvincia(updateDTO.getProvincia());
+                direccion.setProvincia(limpiar(updateDTO.getProvincia()));
             }
             if (updateDTO.getDistrito() != null) {
-                direccion.setDistrito(updateDTO.getDistrito());
+                direccion.setDistrito(limpiar(updateDTO.getDistrito()));
             }
             if (updateDTO.getCalle() != null) {
-                direccion.setCalle(updateDTO.getCalle());
+                direccion.setCalle(limpiar(updateDTO.getCalle()));
             }
             if (updateDTO.getReferencia() != null) {
-                direccion.setReferencia(updateDTO.getReferencia());
+                direccion.setReferencia(limpiar(updateDTO.getReferencia()));
             }
             direccionesRepository.save(direccion);
         } else {
@@ -165,5 +179,9 @@ public class UsuarioService {
         }
 
         return "Usuario actualizado correctamente";
+    }
+
+    private String limpiar(String valor) {
+        return valor == null ? null : valor.trim().replaceAll("\\s+", " ");
     }
 }

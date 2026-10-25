@@ -6,6 +6,7 @@ import { AuthService } from '../../services/auth.service';
 import { AlertService } from '../../services/alert.service';
 import { ApiPeruService } from '../../services/api-peru.service';
 import { ubigeoINEI, ubigeo } from 'peru-utils';
+import { correoValido, normalizarCorreo, textoLimpio } from '../../utils/validation';
 
 interface UbigeoItem {
     code: string;
@@ -78,6 +79,10 @@ export class Registro {
             valor = '';
         }
         this.usuario.telefono = valor.slice(0, 9);
+    }
+
+    restringirUbigeo(): void {
+        this.usuario.codigo_postal = (this.usuario.codigo_postal || '').replace(/\D/g, '').slice(0, 6);
     }
 
     buscarDocumento(): void {
@@ -354,13 +359,17 @@ export class Registro {
             this.alertService.warning('Ingrese un teléfono válido de 9 dígitos que empiece por 9');
             return false;
         }
-        const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
-        if (!this.usuario.correo || !emailRegex.test(this.usuario.correo)) {
+        if ([this.usuario.nombre, this.usuario.segundoNombre, this.usuario.apellidoPat, this.usuario.apellidoMat]
+            .some(value => (value || '').trim().length > 50)) {
+            this.alertService.warning('Los nombres y apellidos no pueden exceder 50 caracteres');
+            return false;
+        }
+        if (!correoValido(this.usuario.correo)) {
             this.alertService.warning('Ingrese un correo electrónico válido');
             return false;
         }
-        if (!this.usuario.password || this.usuario.password.length < 8) {
-            this.alertService.warning('La contraseña debe tener al menos 8 caracteres');
+        if (!this.usuario.password || this.usuario.password.length < 8 || this.usuario.password.length > 64) {
+            this.alertService.warning('La contraseña debe tener entre 8 y 64 caracteres');
             return false;
         }
         if (this.usuario.password !== this.confirmPassword) {
@@ -388,6 +397,14 @@ export class Registro {
             this.alertService.warning('Ingrese su calle');
             return false;
         }
+        if (this.usuario.calle.trim().length > 100) {
+            this.alertService.warning('La calle no puede exceder 100 caracteres');
+            return false;
+        }
+        if ((this.usuario.referencia || '').trim().length > 150) {
+            this.alertService.warning('La referencia no puede exceder 150 caracteres');
+            return false;
+        }
         return true;
     }
 
@@ -403,6 +420,13 @@ export class Registro {
         this.usuario.departamento = dep ? dep.name : '';
         this.usuario.provincia = prov ? prov.name : '';
         this.usuario.distrito = dist ? dist.name : '';
+        this.usuario.nombre = textoLimpio(this.usuario.nombre);
+        this.usuario.segundoNombre = textoLimpio(this.usuario.segundoNombre);
+        this.usuario.apellidoPat = textoLimpio(this.usuario.apellidoPat);
+        this.usuario.apellidoMat = textoLimpio(this.usuario.apellidoMat);
+        this.usuario.correo = normalizarCorreo(this.usuario.correo);
+        this.usuario.calle = textoLimpio(this.usuario.calle);
+        this.usuario.referencia = textoLimpio(this.usuario.referencia);
 
         this.loading = true;
         this.cdr.detectChanges();

@@ -260,6 +260,26 @@ hr {
 }
 
 @media (max-width: 768px) {
+    .admin-cuentas-container {
+        overflow: visible;
+        padding: 0.4rem;
+    }
+
+    .admin-card,
+    .admin-card-body {
+        overflow: visible;
+        max-height: none;
+    }
+
+    .d-flex.justify-content-between,
+    form > .d-flex {
+        flex-wrap: wrap;
+    }
+
+    form > .d-flex .btn {
+        flex: 1 1 10rem;
+    }
+
     .admin-card-body {
         padding: 0.75rem;
     }
@@ -273,6 +293,23 @@ hr {
     .btn-sm {
         font-size: 0.65rem;
         padding: 0.15rem 0.4rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-header h2 {
+        font-size: 1.05rem;
+    }
+
+    .input-group {
+        flex-wrap: wrap;
+        gap: 0.4rem;
+    }
+
+    .input-group .form-control,
+    .input-group .btn {
+        width: 100%;
+        border-radius: 0.5rem;
     }
 }
 .input-group {
@@ -296,4 +333,82 @@ hr {
     display: flex;
     align-items: center;
     gap: 4px;
+}
+
+:host-context([data-theme='dark']) .admin-cuentas-container {
+    color: #e5edf8;
+}
+
+:host-context([data-theme='dark']) .admin-header {
+    border-color: #2a3b57;
+}
+
+:host-context([data-theme='dark']) .admin-header h2,
+:host-context([data-theme='dark']) .form-label,
+:host-context([data-theme='dark']) .form-check-label,
+:host-context([data-theme='dark']) .table td {
+    color: #e8eef8;
+}
+
+:host-context([data-theme='dark']) .admin-header p,
+:host-context([data-theme='dark']) .text-muted {
+    color: #9fb0c7;
+}
+
+:host-context([data-theme='dark']) .admin-card {
+    background: #131f33;
+    border: 1px solid #2a3b57;
+}
+
+:host-context([data-theme='dark']) .table th {
+    background: #192740;
+    border-color: #354761;
+    color: #c5d2e4;
+}
+
+:host-context([data-theme='dark']) .table td,
+:host-context([data-theme='dark']) hr {
+    border-color: #263750;
+}
+
+:host-context([data-theme='dark']) .table tr:hover {
+    background: #192b47;
+}
+
+:host-context([data-theme='dark']) .form-control,
+:host-context([data-theme='dark']) .form-select {
+    background: #0b1425;
+    border-color: #40506a;
+    color: #eef4ff;
+}
+
+:host-context([data-theme='dark']) .form-control[readonly],
+:host-context([data-theme='dark']) .form-control:disabled,
+:host-context([data-theme='dark']) .form-select:disabled {
+    background: #1a2740;
+    color: #b9c6d8;
+    opacity: 1;
+}
+
+/* Debe ir después de las reglas base de .input-group para ganar la cascada. */
+@media (max-width: 480px) {
+    .input-group {
+        width: 100%;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+        gap: 0.4rem;
+    }
+
+    .input-group .form-control,
+    .input-group .btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 2.55rem;
+        border-radius: 0.5rem;
+    }
+
+    .input-group .btn {
+        justify-content: center;
+    }
 }

@@ -1,7 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
-
 * {
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -33,6 +31,58 @@
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
 }
 
+.header-spacer,
+.btn-theme {
+    width: 7.5rem;
+}
+
+.btn-theme {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0.45rem 0.85rem;
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.42);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-theme:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-1px);
+}
+
+.btn-theme:focus-visible {
+    outline: 3px solid rgba(255, 255, 255, 0.6);
+    outline-offset: 2px;
+}
+
+:host-context([data-theme='dark']) {
+    background: #080f1e;
+    color: #e5edf8;
+}
+
+:host-context([data-theme='dark']) .workspace-card {
+    background: #0d1728;
+    border-color: #263650;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.36);
+}
+
+:host-context([data-theme='dark']) .sidebar-card {
+    background: linear-gradient(180deg, #3730a3, #312e81);
+    border: 1px solid rgba(165, 180, 252, 0.2);
+}
+
+:host-context([data-theme='dark']) .sidebar-btn.active {
+    background: #eef2ff;
+    color: #4338ca;
+}
+
 .main-content {
     flex: 1;
     padding: 2rem;
@@ -49,6 +99,7 @@
 
 .main-content .row>div {
     min-height: 0;
+    min-width: 0;
 }
 
 .sidebar-card {
@@ -138,6 +189,7 @@
 }
 
 .workspace-card>app-ventas,
+.workspace-card>app-mis-ventas,
 .workspace-card>app-dashboards,
 .workspace-card>app-movimientos,
 .workspace-card>app-admin-cuentas {
@@ -205,32 +257,77 @@
     color: white;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 991.98px) {
+    :host {
+        min-height: 100dvh;
+        height: auto;
+        overflow: visible;
+    }
+
+    .custom-header {
+        padding: 0.75rem 1rem;
+    }
+
     .custom-header h1 {
-        font-size: 1.5rem;
+        font-size: 1.35rem;
     }
 
     .main-content {
         padding: 1rem;
+        overflow: visible;
+    }
+
+    .main-content .row {
+        height: auto !important;
     }
 
     .sidebar-card {
         padding: 1rem;
         margin-bottom: 1rem;
+        height: auto;
+        max-height: none;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.6rem;
     }
 
     .sidebar-title {
+        grid-column: 1 / -1;
         font-size: 1.2rem;
-        margin-bottom: 1rem;
+        margin-bottom: 0.25rem;
     }
 
     .sidebar-btn {
-        padding: 0.5rem 1rem;
+        justify-content: center;
+        padding: 0.65rem 0.75rem;
         font-size: 0.9rem;
+        margin: 0;
+        text-align: center;
+        white-space: normal;
+    }
+
+    .sidebar-btn:hover:not(.active) {
+        transform: translateY(-1px);
+    }
+
+    .sidebar-divider {
+        display: none;
     }
 
     .workspace-card {
-        min-height: 500px;
+        min-height: 0;
+        height: auto;
+        max-height: none;
+        overflow: visible;
+    }
+
+    .workspace-card>app-ventas,
+    .workspace-card>app-dashboards,
+    .workspace-card>app-movimientos,
+    .workspace-card>app-admin-cuentas,
+    .workspace-card>app-mis-ventas {
+        height: auto;
+        min-height: 0;
     }
 
     .placeholder-text {
@@ -242,5 +339,81 @@
         flex-direction: column;
         gap: 0.5rem;
         text-align: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .header-spacer {
+        display: none;
+    }
+
+    .btn-theme {
+        width: 2.65rem;
+        padding-inline: 0;
+    }
+
+    .btn-theme span {
+        display: none;
+    }
+
+    .main-content {
+        padding: 0.55rem;
+    }
+
+    .sidebar-card {
+        border-radius: 1rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.45rem;
+        padding: 0.7rem;
+    }
+
+    .sidebar-title {
+        margin-bottom: 0.75rem;
+    }
+
+    .sidebar-btn {
+        min-height: 2.8rem;
+        margin: 0;
+        padding: 0.5rem;
+        font-size: 0.78rem;
+    }
+
+    .sidebar-btn i {
+        margin-right: 0.35rem !important;
+    }
+
+    .workspace-card {
+        border-radius: 1rem;
+        min-height: 0;
+    }
+
+    .custom-footer {
+        padding: 0.8rem;
+    }
+
+    .custom-footer > div {
+        gap: 0.55rem !important;
+    }
+
+    .custom-footer .fs-6 {
+        font-size: 0.86rem !important;
+    }
+
+    .btn-logout {
+        width: min(100%, 12rem);
+    }
+}
+
+@media (max-width: 359.98px) {
+    .custom-header {
+        padding-inline: 0.7rem;
+    }
+
+    .custom-header h1 {
+        font-size: 1.1rem;
+    }
+
+    .sidebar-card {
+        grid-template-columns: 1fr;
     }
 }

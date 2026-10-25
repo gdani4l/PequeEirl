@@ -77,9 +77,16 @@ public class AuthService {
 
     @Transactional
     public String registrar(RegistroRequestDTO request) {
-        Optional<Usuario> usuarioExistente = usuarioRepository.findByCorreo(request.getCorreo());
+        String correo = request.getCorreo().trim().toLowerCase();
+        Optional<Usuario> usuarioExistente = usuarioRepository.findByCorreo(correo);
         if (usuarioExistente.isPresent()) {
             return "El correo ya está registrado";
+        }
+        if (usuarioRepository.existsByNumeroDocumento(request.getNumeroDocumento())) {
+            return "El número de documento ya está registrado";
+        }
+        if (telefonosRepository.existsByNumero(request.getTelefono())) {
+            return "El teléfono ya está registrado";
         }
 
         TipoDocumento tipoDoc = tipoDocumentoRepository.findByAbreviatura(request.getTipoDocumento())
@@ -95,7 +102,7 @@ public class AuthService {
         usuario.setSegundo_nombre(request.getSegundoNombre());
         usuario.setApellido_pat(request.getApellidoPat());
         usuario.setApellido_mat(request.getApellidoMat());
-        usuario.setCorreo(request.getCorreo());
+        usuario.setCorreo(correo);
         usuario.setPassword(passwordEncoder.encode(request.getPassword()));
         usuario.setFecha_registro(LocalDate.now());
         usuario.setActivo(true);
@@ -168,7 +175,7 @@ public class AuthService {
     }
 
     public LoginResponseDTO login(LoginRequestDTO request) {
-        Usuario usuario = usuarioRepository.findByCorreo(request.getCorreo()).orElse(null);
+        Usuario usuario = usuarioRepository.findByCorreo(request.getCorreo().trim().toLowerCase()).orElse(null);
 
         if (usuario == null) {
             return new LoginResponseDTO(null, null, null, null, null, null, "Usuario no encontrado");
@@ -229,7 +236,7 @@ public class AuthService {
     }
 
     public LoginResponseDTO verificarMfa(String correo, String codigo) {
-        Usuario usuario = usuarioRepository.findByCorreo(correo).orElse(null);
+        Usuario usuario = usuarioRepository.findByCorreo(correo.trim().toLowerCase()).orElse(null);
         if (usuario == null) {
             return new LoginResponseDTO(null, null, null, null, null, null, "Usuario no encontrado");
         }

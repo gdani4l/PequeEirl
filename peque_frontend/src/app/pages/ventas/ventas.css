@@ -21,6 +21,11 @@
     min-height: 0;
 }
 
+.ventas-productos,
+.ventas-carrito {
+    min-width: 0;
+}
+
 .card {
     background: white;
     border-radius: 0.75rem;
@@ -156,7 +161,7 @@
     gap: 0.5rem;
 }
 
-.selector-control button {
+.selector-control button:not(.btn-agregar) {
     width: 28px;
     height: 28px;
     background: white;
@@ -185,7 +190,13 @@
     color: #10b981;
 }
 
-.btn-agregar {
+.selector-control .btn-agregar {
+    width: auto;
+    min-width: 5.5rem;
+    min-height: 2rem;
+    height: auto;
+    flex-shrink: 0;
+    white-space: nowrap;
     background: #10b981;
     color: white;
     border: none;
@@ -322,10 +333,221 @@
 }
 
 @media (max-width: 768px) {
+    :host {
+        height: auto;
+        overflow: visible;
+    }
+
+    .ventas-container,
+    .ventas-grid {
+        min-height: auto;
+    }
+
     .ventas-grid {
         grid-template-columns: 1fr;
+        gap: 0.75rem;
+    }
+
+    .card {
+        height: auto;
+        overflow: visible;
+    }
+
+    .card-body {
+        overflow: visible;
+    }
+
+    .filtro-input,
+    .filtro-select {
+        flex: 1 1 calc(50% - 0.25rem);
+        min-width: 0;
+    }
+
+    .filtro-input {
+        flex-basis: 100%;
+    }
+
+    .tabla-wrapper {
+        max-height: 420px;
+        overflow: auto;
+    }
+
+    .ventas-carrito .card {
+        min-height: 360px;
+    }
+
+    .carrito-body {
+        min-height: 180px;
+        max-height: 380px;
     }
 }
+
+@media (max-width: 575.98px) {
+    .card-header {
+        padding: 0.7rem 0.8rem;
+    }
+
+    .card-body,
+    .card-footer {
+        padding: 0.75rem;
+    }
+
+    .filtros {
+        gap: 0.4rem;
+    }
+
+    .filtro-input,
+    .filtro-select,
+    .filtro-limpiar {
+        flex: 1 1 100%;
+        width: 100%;
+        min-height: 2.6rem;
+    }
+
+    .tabla-wrapper {
+        max-height: 520px;
+        overflow-x: hidden;
+        padding-right: 0.1rem;
+    }
+
+    .tabla-productos,
+    .tabla-productos tbody {
+        display: block;
+        width: 100%;
+    }
+
+    .tabla-productos thead {
+        display: none;
+    }
+
+    .tabla-productos tbody {
+        display: grid;
+        gap: 0.55rem;
+    }
+
+    .tabla-productos tbody tr {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem 0.75rem;
+        padding: 0.75rem 3.25rem 0.75rem 0.75rem;
+        border: 1px solid #dbe3ef;
+        border-radius: 0.65rem;
+        background: #fff;
+    }
+
+    .tabla-productos tbody tr.selected {
+        border-color: #3b82f6;
+        box-shadow: inset 0 0 0 1px #3b82f6;
+    }
+
+    .tabla-productos td {
+        display: flex;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        flex-direction: column;
+        gap: 0.15rem;
+        overflow-wrap: anywhere;
+    }
+
+    .tabla-productos td::before {
+        content: attr(data-label);
+        color: #64748b;
+        font-size: 0.62rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.035em;
+    }
+
+    .tabla-productos td.nombre {
+        grid-column: 1 / -1;
+        padding-right: 0.4rem;
+        font-size: 0.9rem;
+    }
+
+    .tabla-productos td.producto-accion {
+        position: absolute;
+        top: 0.7rem;
+        right: 0.65rem;
+    }
+
+    .tabla-productos td.producto-accion::before {
+        display: none;
+    }
+
+    .btn-add {
+        display: grid;
+        width: 2.35rem;
+        height: 2.35rem;
+        place-items: center;
+        border-radius: 0.5rem;
+        background: #eff6ff;
+    }
+
+    .selector {
+        padding: 0.75rem;
+    }
+
+    .selector-info {
+        gap: 0.75rem;
+    }
+
+    .selector-info small {
+        flex-shrink: 0;
+    }
+
+    .selector-control {
+        flex-wrap: wrap;
+    }
+
+    .selector-control .subtotal {
+        min-width: 5rem;
+    }
+
+    .selector-control .btn-agregar {
+        flex: 1 0 100%;
+        width: 100%;
+        min-height: 2.5rem;
+    }
+
+    .carrito-item {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0.55rem;
+        padding: 0.75rem;
+    }
+
+    .item-info {
+        min-width: 0;
+    }
+
+    .item-cantidad {
+        grid-column: 1;
+    }
+
+    .item-subtotal {
+        grid-column: 2;
+        grid-row: 2;
+        width: auto;
+    }
+
+    .item-delete {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+    }
+
+    :host-context([data-theme='dark']) .tabla-productos tbody tr {
+        background: #131f33;
+        border-color: #2a3b57;
+    }
+
+    :host-context([data-theme='dark']) .tabla-productos tbody tr.selected {
+        background: #17365e;
+        border-color: #60a5fa;
+    }
+    }
 .badge {
     display: inline-block;
     padding: 3px 10px;
@@ -336,4 +558,70 @@
     font-weight: 600;
     line-height: 1.4;
     white-space: nowrap;
+}
+
+:host-context([data-theme='dark']) .ventas-container {
+    color: #e5edf8;
+}
+
+:host-context([data-theme='dark']) .card {
+    background: #131f33;
+    border: 1px solid #2a3b57;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+:host-context([data-theme='dark']) .card-header,
+:host-context([data-theme='dark']) .card-footer,
+:host-context([data-theme='dark']) .selector {
+    background: #192740;
+    border-color: #354761;
+}
+
+:host-context([data-theme='dark']) .card-header.dark {
+    background: #0b1425;
+}
+
+:host-context([data-theme='dark']) .filtro-input,
+:host-context([data-theme='dark']) .filtro-select,
+:host-context([data-theme='dark']) .selector-control input {
+    background: #0b1425;
+    border-color: #40506a;
+    color: #eef4ff;
+}
+
+:host-context([data-theme='dark']) .filtro-limpiar,
+:host-context([data-theme='dark']) .selector-control button:not(.btn-agregar),
+:host-context([data-theme='dark']) .item-cantidad button {
+    background: #27364e;
+    border-color: #40506a;
+    color: #e5edf8;
+}
+
+:host-context([data-theme='dark']) .tabla-productos th {
+    background: #192740;
+    color: #c5d2e4;
+}
+
+:host-context([data-theme='dark']) .tabla-productos td,
+:host-context([data-theme='dark']) .carrito-item,
+:host-context([data-theme='dark']) .resumen.total {
+    border-color: #263750;
+    color: #e5edf8;
+}
+
+:host-context([data-theme='dark']) .tabla-productos tr:hover {
+    background: #192b47;
+}
+
+:host-context([data-theme='dark']) .tabla-productos tr.selected {
+    background: #17365e;
+}
+
+:host-context([data-theme='dark']) .item-info small {
+    color: #9fb0c7;
+}
+
+:host-context([data-theme='dark']) .badge {
+    background: #292859;
+    color: #c7d2fe;
 }
